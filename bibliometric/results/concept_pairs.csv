@@ -1,0 +1,191 @@
+a,b,co_papers,expected_if_independent,association_strength,both_in_study
+cryptocurrency,delayed feedback,0,1.5,0.0,True
+realized volatility,delayed feedback,0,0.1,0.0,True
+realized volatility,VaR backtesting,0,1.5,0.0,True
+realized volatility,joint VaR-ES loss,0,0.1,0.0,True
+volatility forecasting,delayed feedback,0,0.2,0.0,True
+realized volatility,model confidence set,0,0.1,0.0,True
+intraday / high-frequency,model confidence set,0,0.6,0.0,True
+extreme value theory,model confidence set,0,0.4,0.0,False
+quantile regression,joint VaR-ES loss,0,0.5,0.0,True
+quantile regression,delayed feedback,0,0.4,0.0,True
+extreme value theory,delayed feedback,0,0.2,0.0,False
+extreme value theory,adaptive conformal inference,0,10.0,0.0,False
+extreme value theory,joint VaR-ES loss,0,0.2,0.0,False
+deep learning,delayed feedback,0,0.8,0.0,True
+intraday / high-frequency,joint VaR-ES loss,0,0.3,0.0,True
+prediction intervals,joint VaR-ES loss,0,1.8,0.0,True
+joint VaR-ES loss,VaR backtesting,0,0.3,0.0,True
+distribution shift / drift,joint VaR-ES loss,0,0.9,0.0,True
+delayed feedback,expected shortfall,0,0.6,0.0,True
+delayed feedback,model confidence set,0,0.0,0.0,True
+delayed feedback,VaR backtesting,0,0.2,0.0,True
+coverage guarantee,model confidence set,0,1.5,0.0,True
+delayed feedback,value at risk,0,1.1,0.0,True
+joint VaR-ES loss,model confidence set,0,0.0,0.0,True
+coverage guarantee,joint VaR-ES loss,0,0.7,0.0,True
+delayed feedback,joint VaR-ES loss,0,0.0,0.0,True
+coverage guarantee,expected shortfall,1,42.5,0.02,True
+cryptocurrency,coverage guarantee,3,104.3,0.03,True
+cryptocurrency,conformal prediction,20,447.2,0.04,True
+cryptocurrency,adaptive conformal inference,5,96.3,0.05,True
+volatility forecasting,distribution shift / drift,1,18.7,0.05,True
+cryptocurrency,prediction intervals,14,255.9,0.05,True
+cryptocurrency,distribution shift / drift,9,130.1,0.07,True
+prediction intervals,expected shortfall,7,104.2,0.07,True
+coverage guarantee,value at risk,6,78.2,0.08,True
+adaptive conformal inference,expected shortfall,3,39.2,0.08,True
+GARCH,distribution shift / drift,3,37.8,0.08,True
+distribution shift / drift,expected shortfall,5,53.0,0.09,True
+extreme value theory,coverage guarantee,1,10.9,0.09,False
+prediction intervals,value at risk,19,191.8,0.1,True
+conformal prediction,expected shortfall,19,182.0,0.1,True
+GARCH,conformal prediction,14,129.7,0.11,True
+GARCH,prediction intervals,8,74.3,0.11,True
+extreme value theory,conformal prediction,5,46.6,0.11,False
+conformal prediction,value at risk,37,335.1,0.11,True
+distribution shift / drift,value at risk,12,97.5,0.12,True
+volatility forecasting,coverage guarantee,2,15.0,0.13,True
+GARCH,coverage guarantee,4,30.3,0.13,True
+adaptive conformal inference,value at risk,10,72.2,0.14,True
+volatility forecasting,prediction intervals,6,36.8,0.16,True
+volatility forecasting,conformal prediction,10,64.2,0.16,True
+extreme value theory,prediction intervals,5,26.7,0.19,False
+distribution shift / drift,VaR backtesting,4,20.3,0.2,True
+conformal prediction,VaR backtesting,14,69.9,0.2,True
+realized volatility,distribution shift / drift,1,4.9,0.2,True
+volatility forecasting,adaptive conformal inference,3,13.8,0.22,True
+extreme value theory,distribution shift / drift,3,13.6,0.22,False
+coverage guarantee,VaR backtesting,4,16.3,0.25,True
+GARCH,adaptive conformal inference,7,28.0,0.25,True
+realized volatility,coverage guarantee,1,4.0,0.25,True
+realized volatility,adaptive conformal inference,1,3.7,0.27,True
+conformal prediction,joint VaR-ES loss,1,3.1,0.32,True
+prediction intervals,VaR backtesting,14,40.0,0.35,True
+deep learning,extreme value theory,5,14.0,0.36,False
+cryptocurrency,deep learning,52,134.5,0.39,True
+adaptive conformal inference,VaR backtesting,6,15.1,0.4,True
+deep learning,value at risk,40,100.8,0.4,True
+intraday / high-frequency,distribution shift / drift,9,21.3,0.42,True
+quantile regression,expected shortfall,14,29.0,0.48,True
+deep learning,expected shortfall,27,54.8,0.49,True
+realized volatility,expected shortfall,2,4.0,0.5,True
+conformal prediction,risk management application,180,349.5,0.51,True
+realized volatility,prediction intervals,5,9.7,0.51,True
+deep learning,VaR backtesting,11,21.0,0.52,True
+realized volatility,conformal prediction,9,17.0,0.53,True
+intraday / high-frequency,coverage guarantee,9,17.0,0.53,True
+quantile regression,extreme value theory,4,7.4,0.54,False
+distribution shift / drift,model confidence set,1,1.8,0.55,True
+prediction intervals,risk management application,115,200.1,0.57,True
+deep learning,risk management application,61,105.1,0.58,True
+volatility forecasting,quantile regression,6,10.2,0.59,True
+realized volatility,deep learning,3,5.1,0.59,True
+adaptive conformal inference,risk management application,48,75.3,0.64,True
+quantile regression,value at risk,35,53.4,0.66,True
+GARCH,deep learning,26,39.0,0.67,True
+distribution shift / drift,risk management application,69,101.7,0.68,True
+GARCH,quantile regression,14,20.7,0.68,True
+cryptocurrency,quantile regression,49,71.3,0.69,True
+model confidence set,risk management application,2,2.8,0.7,True
+quantile regression,distribution shift / drift,26,35.9,0.72,True
+intraday / high-frequency,conformal prediction,53,73.1,0.73,True
+quantile regression,risk management application,41,55.7,0.74,True
+intraday / high-frequency,adaptive conformal inference,12,15.7,0.76,True
+conformal prediction,model confidence set,5,6.3,0.79,True
+quantile regression,VaR backtesting,9,11.1,0.81,True
+realized volatility,value at risk,6,7.4,0.82,True
+quantile regression,adaptive conformal inference,22,26.6,0.83,True
+prediction intervals,model confidence set,3,3.6,0.83,True
+quantile regression,coverage guarantee,24,28.8,0.83,True
+realized volatility,risk management application,7,7.7,0.91,True
+intraday / high-frequency,prediction intervals,40,41.8,0.96,True
+deep learning,coverage guarantee,53,54.4,0.97,True
+volatility forecasting,deep learning,19,19.3,0.98,True
+deep learning,adaptive conformal inference,49,50.2,0.98,True
+realized volatility,extreme value theory,1,1.0,0.98,False
+deep learning,model confidence set,2,1.9,1.06,True
+deep learning,joint VaR-ES loss,1,0.9,1.06,True
+realized volatility,quantile regression,3,2.7,1.11,True
+intraday / high-frequency,extreme value theory,5,4.4,1.14,False
+quantile regression,conformal prediction,147,123.4,1.19,True
+intraday / high-frequency,VaR backtesting,8,6.6,1.21,True
+intraday / high-frequency,risk management application,40,33.0,1.21,True
+intraday / high-frequency,value at risk,39,31.6,1.23,True
+deep learning,distribution shift / drift,84,67.8,1.24,True
+coverage guarantee,risk management application,105,81.6,1.29,True
+deep learning,conformal prediction,314,233.0,1.35,True
+intraday / high-frequency,quantile regression,16,11.6,1.37,True
+cryptocurrency,model confidence set,5,3.6,1.38,True
+realized volatility,GARCH,4,2.8,1.4,True
+volatility forecasting,risk management application,41,29.0,1.41,True
+intraday / high-frequency,deep learning,31,22.0,1.41,True
+joint VaR-ES loss,risk management application,2,1.4,1.41,True
+prediction intervals,distribution shift / drift,188,129.0,1.46,True
+intraday / high-frequency,expected shortfall,25,17.2,1.46,True
+adaptive conformal inference,joint VaR-ES loss,1,0.7,1.47,True
+intraday / high-frequency,GARCH,18,12.2,1.47,True
+cryptocurrency,intraday / high-frequency,63,42.2,1.49,True
+conformal prediction,distribution shift / drift,348,225.5,1.54,True
+volatility forecasting,extreme value theory,6,3.9,1.55,False
+prediction intervals,conformal prediction,692,443.4,1.56,True
+conformal prediction,coverage guarantee,286,180.8,1.58,True
+conformal prediction,adaptive conformal inference,265,166.9,1.59,True
+deep learning,quantile regression,59,37.1,1.59,True
+conformal prediction,delayed feedback,4,2.5,1.59,True
+quantile regression,prediction intervals,113,70.7,1.6,True
+VaR backtesting,risk management application,52,31.5,1.65,True
+prediction intervals,adaptive conformal inference,159,95.5,1.66,True
+deep learning,prediction intervals,224,133.4,1.68,True
+delayed feedback,risk management application,2,1.1,1.76,True
+prediction intervals,coverage guarantee,186,103.5,1.8,True
+volatility forecasting,intraday / high-frequency,11,6.1,1.82,True
+GARCH,risk management application,108,58.5,1.84,True
+cryptocurrency,risk management application,373,201.8,1.85,True
+extreme value theory,risk management application,40,21.0,1.9,False
+volatility forecasting,model confidence set,1,0.5,1.91,True
+value at risk,risk management application,293,151.2,1.94,True
+quantile regression,model confidence set,2,1.0,1.99,True
+coverage guarantee,distribution shift / drift,107,52.6,2.03,True
+prediction intervals,delayed feedback,3,1.4,2.08,True
+expected shortfall,risk management application,172,82.1,2.09,True
+adaptive conformal inference,distribution shift / drift,106,48.6,2.18,True
+value at risk,model confidence set,6,2.7,2.2,True
+adaptive conformal inference,model confidence set,3,1.4,2.21,True
+cryptocurrency,realized volatility,22,9.8,2.24,True
+adaptive conformal inference,coverage guarantee,90,38.9,2.31,True
+cryptocurrency,VaR backtesting,95,40.4,2.35,True
+GARCH,delayed feedback,1,0.4,2.37,True
+extreme value theory,value at risk,48,20.2,2.38,False
+volatility forecasting,expected shortfall,37,15.1,2.45,True
+cryptocurrency,expected shortfall,264,105.1,2.51,True
+cryptocurrency,value at risk,492,193.4,2.54,True
+cryptocurrency,extreme value theory,69,26.9,2.56,False
+cryptocurrency,volatility forecasting,95,37.1,2.56,True
+cryptocurrency,GARCH,196,74.9,2.62,True
+expected shortfall,VaR backtesting,43,16.4,2.62,True
+GARCH,expected shortfall,82,30.5,2.69,True
+expected shortfall,model confidence set,4,1.5,2.7,True
+distribution shift / drift,delayed feedback,2,0.7,2.73,True
+cryptocurrency,joint VaR-ES loss,5,1.8,2.75,True
+volatility forecasting,value at risk,78,27.8,2.81,True
+extreme value theory,expected shortfall,32,11.0,2.92,False
+value at risk,VaR backtesting,92,30.2,3.04,True
+GARCH,value at risk,172,56.1,3.07,True
+volatility forecasting,VaR backtesting,19,5.8,3.28,True
+coverage guarantee,delayed feedback,2,0.6,3.4,True
+value at risk,expected shortfall,273,78.7,3.47,True
+value at risk,joint VaR-ES loss,5,1.4,3.67,True
+GARCH,extreme value theory,29,7.8,3.72,False
+GARCH,joint VaR-ES loss,2,0.5,3.79,True
+GARCH,model confidence set,4,1.1,3.79,True
+volatility forecasting,joint VaR-ES loss,1,0.3,3.83,True
+intraday / high-frequency,delayed feedback,1,0.2,4.21,True
+GARCH,VaR backtesting,53,11.7,4.53,True
+realized volatility,intraday / high-frequency,8,1.6,4.99,True
+extreme value theory,VaR backtesting,22,4.2,5.23,False
+VaR backtesting,model confidence set,3,0.6,5.28,True
+adaptive conformal inference,delayed feedback,3,0.5,5.53,True
+realized volatility,volatility forecasting,8,1.4,5.67,True
+volatility forecasting,GARCH,71,10.8,6.6,True
+expected shortfall,joint VaR-ES loss,5,0.7,6.76,True

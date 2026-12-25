@@ -1,0 +1,21 @@
+concept,papers,share_pct,avg_year,in_study
+cryptocurrency,700,97.9,2023.5,True
+realized volatility,22,3.1,2024.6,True
+volatility forecasting,95,13.3,2023.5,True
+intraday / high-frequency,63,8.8,2024.2,True
+GARCH,197,27.6,2023.5,True
+deep learning,47,6.6,2024.6,True
+quantile regression,48,6.7,2024.5,True
+extreme value theory,69,9.7,2023.1,False
+prediction intervals,10,1.4,2024.9,True
+conformal prediction,12,1.7,2025.5,True
+adaptive conformal inference,4,0.6,2025.0,True
+coverage guarantee,2,0.3,2026.0,True
+distribution shift / drift,8,1.1,2023.5,True
+delayed feedback,0,0.0,,True
+value at risk,501,70.1,2023.2,True
+expected shortfall,271,37.9,2023.5,True
+joint VaR-ES loss,5,0.7,2024.4,True
+VaR backtesting,99,13.8,2023.0,True
+model confidence set,5,0.7,2023.2,True
+risk management application,379,53.0,2023.6,True

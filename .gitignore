@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.nbc
+*.nbi
+data/hist_1m/
+data/dataset_5m.parquet
+results/risk_0*.parquet
+bibliometric/data/raw/*.jsonl

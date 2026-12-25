@@ -1,0 +1,9 @@
+{
+  "name": "conformal_finance",
+  "query": "(\"conformal prediction\" OR \"conformal inference\" OR \"conformal predictive\" OR \"conformalized\") AND (volatility OR financial OR finance OR \"value at risk\" OR \"value-at-risk\" OR \"expected shortfall\" OR returns OR stock)",
+  "years": "2012-2026",
+  "records": 324,
+  "openalex_count": 324,
+  "downloaded_utc": "2026-11-05T04:16:27+00:00",
+  "api": "https://api.openalex.org/works"
+}

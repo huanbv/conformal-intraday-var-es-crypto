@@ -1,0 +1,9 @@
+{
+  "name": "conformal_timeseries",
+  "query": "(\"conformal prediction\" OR \"conformal inference\" OR \"conformal predictive\" OR \"conformalized\") AND (\"time series\" OR \"time-series\" OR forecasting OR \"distribution shift\" OR \"non-exchangeable\" OR \"online\")",
+  "years": "2012-2026",
+  "records": 1292,
+  "openalex_count": 1292,
+  "downloaded_utc": "2026-11-05T04:08:41+00:00",
+  "api": "https://api.openalex.org/works"
+}
