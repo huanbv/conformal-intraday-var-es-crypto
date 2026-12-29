@@ -104,7 +104,7 @@ def budget():
 
 # ---- direction C and crisis windows ---------------------------------------------------------------------------
 def conditional():
-    ev = pd.read_csv(ROOT / "manuscript" / "figures" / "events.csv") if (ROOT / "manuscript" / "figures" / "events.csv").exists() else pd.read_csv(ROOT / "manuscript" / "events.csv")
+    ev = pd.read_csv(ROOT / "data" / "events.csv")
     ends = pd.to_datetime(ev.iloc[:, 0], utc=True)
     rows = []
     for a, h in itertools.product(R.LEVELS, R.HORIZONS):

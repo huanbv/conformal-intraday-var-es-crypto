@@ -1,8 +1,8 @@
-# Online conformal calibration of intraday VaR and ES for cryptocurrencies under delayed feedback
+# Margin adequacy and procyclicality in cryptocurrency markets: Online conformal calibration of intraday value at risk and expected shortfall
 
-Code, stored base forecasts, settings, search records and result summaries for the study "Online conformal calibration of intraday value at risk and expected shortfall for cryptocurrencies under delayed feedback".
+Code, stored base forecasts, settings, search records and result summaries for the study "Margin adequacy and procyclicality in cryptocurrency markets: Online conformal calibration of intraday value at risk and expected shortfall".
 
-The study calibrates value at risk (VaR) and expected shortfall (ES) online for ten cryptocurrencies at horizons of 15, 60 and 240 minutes. Test years are 2023, 2024, 2025 and January to September 2026.
+The study calibrates value at risk (VaR) and expected shortfall (ES) online for ten cryptocurrencies at horizons of 15, 60 and 240 minutes. Test years are 2023, 2024, 2025 and January to September 2026. The 1% forecasts are then used as margins and compared by collateral, uncovered loss and margin increases.
 
 ## Contents
 
@@ -14,6 +14,7 @@ The study calibrates value at risk (VaR) and expected shortfall (ES) online for 
 | `results/*.csv`, `results/tuned.json` | Result summaries behind the tables |
 | `results/run1_initial_grid/`, `run2_before_qr_floor/`, `run3_before_benchmark_changes/` | Summaries of the earlier runs described in Appendix C |
 | `data/meta.json` | Assets, horizons, number of rows and the realized-variance floor of each asset |
+| `data/events.csv` | Last days of the five crisis weeks |
 | `plots/` | Figure scripts and the figures |
 | `bibliometric/` | OpenAlex search records, concept counts and scripts of the literature map |
 
@@ -32,6 +33,8 @@ pip install -r requirements.txt
 cd code
 python download_history.py     # one-minute klines -> data/hist_1m/
 python run_all.py              # calibration, benchmarks and evaluation from the stored base forecasts
+python margin.py               # margin comparison (about one minute; reads the origin-level files of run_all.py)
+python margin_policy.py        # margins with a 25% weight on the stressed level, and the check without 10-11 October 2025
 ```
 
 `run_all.py` runs `risk.py tune`, `risk.py run`, `analyze.py`, `rate_study.py`, `verify_repro.py` and `check_propositions.py` in order. It takes several hours on eight CPU cores and writes about 3 GB of origin-level files (`results/risk_*.parquet`), which are not stored here. `RISK_WORKERS` sets the number of processes and `EAAI_HIST` the folder of one-minute data.
@@ -46,17 +49,20 @@ Figures: `python plots/build_figures.py`, `python plots/fig_biblio.py` and `pyth
 
 | Table or figure | File |
 |---|---|
-| Table 4 | `results/base_rmse.csv` |
-| Tables 5, 6, 10, 11 and Fig. 11 | `results/risk_summary.csv` |
-| Tables 7, 8 | `results/rate_study.csv`, `results/rate_dm.csv` |
-| Table 9 | `results/tuned.json`, `results/risk_summary.csv` |
-| Tables 12, 13 | `results/dm.csv`, `results/mcs.csv` |
-| Table 14 and Fig. 13 | `results/conditional.csv` |
-| Table 15 | `results/budget.csv` |
+| Table 3 | `results/base_rmse.csv` |
+| Tables 4, 5, 9, 10 and Fig. 8 | `results/risk_summary.csv` |
+| Tables 6, 7 | `results/rate_study.csv`, `results/rate_dm.csv` |
+| Table 8 | `results/tuned.json`, `results/risk_summary.csv` |
+| Tables 11, 12 | `results/dm.csv`, `results/mcs.csv` |
+| Table 13 and Fig. 9 | `results/conditional.csv` |
+| Table 14 and Fig. 10 | `results/margin.csv` |
+| Table 15 | `results/margin_buffer.csv` |
 | Table 17 | `results/run1_initial_grid/`, `results/risk_summary.csv` |
-| Fig. 12 | `results/murphy.csv` |
-| Tables S1, S2 | `results/rv_intervals.csv`, `results/coherence.csv` |
-| Figs. 2, S1, S2 | `bibliometric/` |
+| Tables S2, S4 | `results/coherence.csv`, `results/rv_intervals.csv` |
+| Table S3 | `results/budget.csv` |
+| Tables S5, S6 | `results/margin.csv`, `results/margin_dm.csv` |
+| Fig. S6 | `results/murphy.csv` |
+| Figs. S1 to S3 | `bibliometric/` |
 
 ## Method names in the result files
 

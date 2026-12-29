@@ -46,8 +46,8 @@ def framework():
     fig, ax = canvas(170, 92)
     cols = [(1, "Base forecasts\n(Section 3)", "blue", ["One-minute Binance data,\nten assets, 2021-2026", "Yearly walk-forward refits", "HAR, LightGBM, GRU:\nlog realized variance", "Standardized returns\n$z=r/\\hat{\\sigma}$"]),
             (26.5, "Conformal layer\n(Section 4)", "gold", ["Delayed outcomes:\n3, 12 or 48 origins", "Online VaR calibration:\nrolling, ACI, phase split", "Online ES correction\n(Proposition 2)", "Groups by volatility\nand weekend"]),
-            (52, "Risk outputs\n(Section 5)", "teal", ["Intervals for log\nrealized variance", "VaR and ES at\n15, 60 and 240 minutes", "Coherent curves\nacross horizons", "Risk-budget rule"]),
-            (77.5, "Evaluation\n(Section 6)", "red", ["Coverage, width,\nWinkler score", "Kupiec, Christoffersen,\ndynamic quantile", "FZ0 loss, McNeil-Frey,\nDM with Holm, MCS", "Crisis windows and\nbudget simulation"])]
+            (52, "Risk outputs\n(Section 5)", "teal", ["VaR and ES at\n15, 60 and 240 minutes", "Phase-wise ES\nwithout look-ahead", "Margin at the\n1% VaR or ES", "Margin with a weight\non stressed levels"]),
+            (77.5, "Evaluation\n(Section 6)", "red", ["Breach rates, Kupiec,\nChristoffersen, DQ tests", "FZ0 loss, McNeil-Frey,\nDM with Holm, MCS", "Volatility states and\ncrisis weeks", "Collateral, uncovered\nloss, margin calls"])]
     for x, t, c, items in cols:
         box(ax, x, 86, 21.5, 12, t, c, bold=True)
         for i, s in enumerate(items):
