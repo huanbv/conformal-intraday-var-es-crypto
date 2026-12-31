@@ -52,7 +52,7 @@ def hit_year(a=0.05, h=60):
     for m in x.index:
         c, k = STYLE[m]
         ax.plot(yrs, x.loc[m], color=c, lw=1.1, marker=k, ms=4.5, label=NAME[m])
-    ax.set_xticks(yrs); ax.set_xlabel("Test year"); ax.set_ylabel("Breach rate (%)")
+    ax.set_xticks(yrs); ax.set_xlabel("Test year"); ax.set_ylabel("Breach rate (%)"); ax.set_ylim(bottom=x.min().min() - 1.8)     # room for the legend
     ax.legend(frameon=False, fontsize=8, ncol=2)
     save(fig, "hityear")
 

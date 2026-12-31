@@ -12,7 +12,7 @@ The study calibrates value at risk (VaR) and expected shortfall (ES) online for 
 | `kaggle/IJF_Walkforward_Kaggle.ipynb` | Self-contained notebook that rebuilds the data and trains the base forecasts on a GPU |
 | `results/wf_<year>_<horizon>.parquet` | **Stored base forecasts** (HAR, LightGBM, GRU and direct quantiles), 12 files, about 1 GB in total |
 | `results/*.csv`, `results/tuned.json` | Result summaries behind the tables |
-| `results/run1_initial_grid/`, `run2_before_qr_floor/`, `run3_before_benchmark_changes/` | Summaries of the earlier runs described in Appendix C |
+| `results/run1_initial_grid/`, `run2_before_qr_floor/`, `run3_before_benchmark_changes/`, `run4_before_garch_fix/` | Summaries of the earlier runs described in Appendix C |
 | `data/meta.json` | Assets, horizons, number of rows and the realized-variance floor of each asset |
 | `data/events.csv` | Last days of the five crisis weeks (each week runs from six days before this day to its end) |
 | `plots/` | Figure scripts and the figures |

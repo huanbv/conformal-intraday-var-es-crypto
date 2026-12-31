@@ -1,9 +1,10 @@
-"""Replaces GARCH-FHS and adds FZ-GAS in existing results without recomputing the conformal methods, then refreshes the evaluations that read benchmarks.
+"""Replaces GARCH-FHS and FZ-GAS in existing results without recomputing the conformal methods, then refreshes the evaluations that read benchmarks.
 Same result as `risk.py run` followed by `analyze.py` with the current risk.py, which takes about five hours; verify_repro.py checks this on one asset.
 
-    python patch_bench.py
+    python patch_bench.py                # both
+    python patch_bench.py GARCH-FHS      # one of them
 """
-import itertools, os
+import itertools, os, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
@@ -11,14 +12,15 @@ import risk as R
 import analyze as A
 
 YEARS = (2023, 2024, 2025, 2026)
-NEW = ("GARCH-FHS", "FZ-GAS")
+NEW = tuple(sys.argv[1:]) or ("GARCH-FHS", "FZ-GAS")
 
 
 def one(args):
     g, h, a = args
     d = h // 5
     r5 = R.ret5(g.asset.iloc[0])
-    res = {"GARCH-FHS": R.garch_fhs(g, h, a, r5), "FZ-GAS": R.fz_gas(g, d, a)}
+    fit = {"GARCH-FHS": lambda: R.garch_fhs(g, h, a, r5), "FZ-GAS": lambda: R.fz_gas(g, d, a)}
+    res = {m: fit[m]() for m in NEW}
     rows = [R.evaluate(g, v, e, h, a, dict(h=h, alpha=a, asset=g.asset.iloc[0], base="none", method=m)) for m, (v, e) in res.items()]
     te = (g.split == "test").to_numpy()
     return g.asset.iloc[0], g.time[te].to_numpy(), {m: (v[te].astype(np.float32), e[te].astype(np.float32)) for m, (v, e) in res.items()}, rows

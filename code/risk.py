@@ -124,18 +124,19 @@ def garch_fhs(g, h, alpha, r5):
         if Y == tg.year.min(): continue
         y0, y1 = pd.Timestamp(f"{Y - 1}-01-01", tz="UTC"), pd.Timestamp(f"{Y}-01-01", tz="UTC")
         tr = r5[(r5.index >= y0) & (r5.index < y1)].dropna()
-        fit = arch_model(tr, mean="Zero", vol="GARCH", p=1, q=1, dist="t", rescale=False).fit(disp="off", show_warning=False)
-        o, a, b = fit.params["omega"], fit.params["alpha[1]"], fit.params["beta[1]"]
+        # the fit uses returns x 10: on returns in per cent the variance is so small that the optimizer stops near its starting values and still reports success
+        fit = arch_model(10 * tr, mean="Zero", vol="GARCH", p=1, q=1, dist="t", rescale=False).fit(disp="off", show_warning=False)
+        o, a, b = fit.params["omega"] / 100, fit.params["alpha[1]"], fit.params["beta[1]"]
         cur = r5[(r5.index >= y0) & (r5.index < pd.Timestamp(f"{Y + 1}-01-01", tz="UTC"))].fillna(0.0)
         h2 = np.empty(len(cur)); h2[0] = np.var(tr); rr = cur.to_numpy()
         for i in range(1, len(cur)):
             h2[i] = o + a * rr[i - 1] ** 2 + b * h2[i - 1]
         # variance known at origin t for the following period, aggregated over k five-minute steps
-        p = a + b
-        lr = o / max(1 - p, 1e-6)
-        geo = (1 - p ** k) / max(1 - p, 1e-6)
-        h1 = o + a * rr ** 2 + b * h2                 # variance of the next five minutes, known at the origin
-        agg = np.maximum(k * lr + (h1 - lr) * geo, 1e-12)
+        f = o + a * rr ** 2 + b * h2                  # variance of the next five minutes, known at the origin
+        agg = np.zeros(len(f))
+        for _ in range(k):                            # sum of the variance forecasts step by step, which also holds when a + b = 1
+            agg += f
+            f = o + (a + b) * f
         n0 = int((cur.index < y1).sum())              # origins of the previous year, whose outcomes lie inside that year
         cs = np.concatenate([[0.0], np.cumsum(rr)])
         ends = np.arange(n0 // 10, n0 - k)            # the first tenth is burn-in of the variance recursion
