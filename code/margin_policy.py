@@ -27,8 +27,9 @@ def one(h):
         late = np.asarray(t >= pd.Timestamp("2024-01-01", tz="UTC"))
         for m, x in M.items():
             k = x[keep]
+            z = brentq(lambda c: unc(loss[keep], c * k).mean() - target, 0.05, 20)
             crash.append(dict(h=h, asset=asset, method=m, share_crash=1 - unc(loss[keep], k).sum() / unc(loss, x).sum(), unc_equal=unc(loss[keep], k * ref.mean() / k.mean()).mean(),
-                              extra=brentq(lambda c: unc(loss[keep], c * k).mean() - target, 0.05, 20) - 1))
+                              extra=z - 1, extra_ref=z * k.mean() / ref.mean() - 1))
             dm = pd.Series(x, index=t).groupby(day).mean().asfreq("D")
             st = dm.rolling("365D", min_periods=30).max().shift(1).reindex(day).to_numpy()
             y = np.where(np.isfinite(st), 0.75 * x + 0.25 * np.maximum(st, x), x)

@@ -1,7 +1,7 @@
 """Sampling uncertainty and stability of the extra collateral of margin.py (VaR margins at the 1% level).
 
-Design fixed before the numbers were computed:
-  extra collateral   constant by which the margin of a method is multiplied to reach the uncovered loss of the reference, less one, mean over assets
+  extra collateral   the margin of a method is multiplied by the constant at which it reaches the uncovered loss of the reference;
+                     its mean is then divided by the mean margin of the reference, less one, and averaged over assets (extra_ref of margin.py)
   interval           95% percentile interval, circular block bootstrap of calendar weeks, blocks of 4 weeks, 2,000 replications, seed 2026;
                      the same weeks are drawn for every asset and method, so dependence across assets and methods is kept
   by year            the same quantity computed separately on each test year
@@ -41,6 +41,7 @@ def run(h):
     rng = np.random.default_rng(SEED); st = rng.integers(0, nw, (B, int(np.ceil(nw / BLOCK))))
     idx = ((st[..., None] + np.arange(BLOCK)) % nw).reshape(B, -1)[:, :nw]
     W = np.stack([np.bincount(i, minlength=nw) for i in idx]).astype(float)                       # replications x weeks
+    mr = np.bincount(cell, ref, A * nw).reshape(A, nw); yr = np.bincount(ycell, ref, A * len(ys)).reshape(A, -1)
     rows = []
     for k, c in VAR.items():
         if k == REF: continue
@@ -48,13 +49,16 @@ def run(h):
         q = np.flatnonzero(loss > GRID[0] * m); lq, mq, cq, yq = loss[q], m[q], cell[q], ycell[q]          # only these can exceed any scaled margin
         for g, s in enumerate(GRID):
             u = np.maximum(lq - s * mq, 0); C[:, :, g] = np.bincount(cq, u, A * nw).reshape(A, nw); CY[:, :, g] = np.bincount(yq, u, A * len(ys)).reshape(A, -1)
-        full = solve(C.sum(1), U.sum(1)); boot = np.stack([solve(W @ C[a], W @ U[a]) for a in range(A)]).mean(0); by = solve(CY, UY).mean(0)
-        rows.append(dict(h=h, method=k, extra=full.mean(), lo=np.quantile(boot, .025), hi=np.quantile(boot, .975), weeks=nw, **{f"y{y}": v for y, v in zip(ys, by)}))
+        mw = np.bincount(cell, m, A * nw).reshape(A, nw); my = np.bincount(ycell, m, A * len(ys)).reshape(A, -1)
+        rel = lambda z, a, b: (1 + z) * a / b - 1                                                 # mean margin after scaling, relative to the reference
+        full = rel(solve(C.sum(1), U.sum(1)), mw.sum(1), mr.sum(1)); by = rel(solve(CY, UY), my, yr).mean(0)
+        boot = np.stack([rel(solve(W @ C[a], W @ U[a]), W @ mw[a], W @ mr[a]) for a in range(A)]).mean(0)
+        rows.append(dict(h=h, method=k, extra_ref=full.mean(), lo=np.quantile(boot, .025), hi=np.quantile(boot, .975), weeks=nw, **{f"y{y}": v for y, v in zip(ys, by)}))
     return rows
 
 
 if __name__ == "__main__":
     with ProcessPoolExecutor(3) as ex: o = pd.DataFrame([r for x in ex.map(run, R.HORIZONS) for r in x])
-    a = pd.read_csv(R.ROOT / "results" / "margin.csv").groupby(["h", "method"]).extra.mean()
-    o["check"] = [r.extra - a[(r.h, r.method)] for r in o.itertuples()]
+    a = pd.read_csv(R.ROOT / "results" / "margin.csv").groupby(["h", "method"]).extra_ref.mean()
+    o["check"] = [r.extra_ref - a[(r.h, r.method)] for r in o.itertuples()]
     o.to_csv(OUT / "margin_ci.csv", index=False); print(o.round(4).to_string())

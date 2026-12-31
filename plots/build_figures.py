@@ -166,7 +166,7 @@ def events():
     fig, ax = plt.subplots(figsize=(170 / 25.4, 60 / 25.4))
     ax.plot(day.index, day, lw=0.5, color=GRAY); ax.plot(roll_all.index, roll_all, lw=1, color=BLUE, label="7-day mean")
     for p in picks:
-        ax.axvspan(p - pd.Timedelta(days=7), p, color=RED, alpha=0.25)
+        ax.axvspan(p - pd.Timedelta(days=6), p + pd.Timedelta(days=1), color=RED, alpha=0.25)
         ax.text(p, roll_all.max() + 0.25, p.strftime("%b %Y"), rotation=90, fontsize=7.5, ha="center", va="bottom", color=RED)
     ax.axvspan(day.index.min(), pd.Timestamp("2023-01-01", tz="UTC"), color=FILL["gold"], zorder=0)
     ax.text(pd.Timestamp("2022-01-01", tz="UTC"), day.min(), "before first test year", ha="center", fontsize=8)

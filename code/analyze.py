@@ -117,7 +117,7 @@ def conditional():
         t = pd.DatetimeIndex(d.time)
         crisis = np.zeros(len(d), bool)
         for e in ends:
-            crisis |= np.asarray((t > e - pd.Timedelta(days=7)) & (t <= e))
+            crisis |= np.asarray((t >= e - pd.Timedelta(days=6)) & (t < e + pd.Timedelta(days=1)))   # e is the last day of the week and is included
         masks = {"low": d.ter == 0, "middle": d.ter == 1, "high": d.ter == 2, "weekday": t.dayofweek < 5, "weekend": t.dayofweek >= 5, "crisis": crisis}
         r = d.ret.to_numpy(float)
         for m in ms:

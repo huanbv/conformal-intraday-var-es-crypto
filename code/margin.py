@@ -8,6 +8,7 @@ The design was fixed before any of these numbers were computed. For each asset, 
 Two ex post comparisons remove differences in the average level of the margin:
   unc_equal    uncovered loss after scaling the margin of the method to the mean margin of the reference
   extra        proportional change of the method's own margin needed to reach the uncovered loss of the reference
+  extra_ref    the mean margin after that change relative to the mean margin of the reference, less one: the extra collateral reported in the article
 Daily means of the cross-asset uncovered loss at equal collateral are compared with a Diebold-Mariano test (Newey-West, 10 daily lags) and the Holm adjustment within a horizon.
 
     python margin.py          # reads risk_01_<h>.parquet; writes margin.csv and margin_dm.csv
@@ -45,7 +46,7 @@ def one(h):
         g = g.sort_values("time").reset_index(drop=True)
         t = pd.DatetimeIndex(g.time); loss = -g.ret.to_numpy(float)
         crisis = np.zeros(len(g), bool)
-        for e in ends: crisis |= np.asarray((t > e - pd.Timedelta(days=7)) & (t <= e))
+        for e in ends: crisis |= np.asarray((t >= e - pd.Timedelta(days=6)) & (t < e + pd.Timedelta(days=1)))   # e is the last day of the week and is included
         M = {k: g[f"{kind}|{c}"].to_numpy(float) for k, (kind, c) in SPEC.items()}
         ok = np.all([np.isfinite(x) for x in M.values()], axis=0)
         loss, crisis, t = loss[ok], crisis[ok], t[ok]; M = {k: x[ok] for k, x in M.items()}
@@ -56,7 +57,7 @@ def one(h):
             target = ur.mean()
             z = brentq(lambda c: unc(loss, c * m).mean() - target, 0.05, 20)
             s = pd.Series(m, index=t); lag = s.reindex(t - pd.Timedelta(days=1)).to_numpy()
-            rows.append(dict(h=h, asset=asset, method=k, n=len(m), collateral=m.mean(), exceed=(loss > m).mean(), uncovered=u.mean(), unc_equal=eq[k].mean(), extra=z - 1,
+            rows.append(dict(h=h, asset=asset, method=k, n=len(m), collateral=m.mean(), exceed=(loss > m).mean(), uncovered=u.mean(), unc_equal=eq[k].mean(), extra=z - 1, extra_ref=z * m.mean() / ref.mean() - 1,
                              coll_crisis=m[crisis].mean(), exceed_crisis=(loss > m)[crisis].mean(), unc_crisis=u[crisis].mean(), unc_equal_crisis=eq[k][crisis].mean(),
                              crisis_share=u[crisis].sum() / u.sum(), call99=np.nanquantile(m - lag, 0.99), max_unc=u.max() / 100))
         daily.append(pd.DataFrame(eq, index=t).groupby(t.floor("D")).mean())

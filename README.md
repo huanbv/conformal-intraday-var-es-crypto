@@ -14,7 +14,7 @@ The study calibrates value at risk (VaR) and expected shortfall (ES) online for 
 | `results/*.csv`, `results/tuned.json` | Result summaries behind the tables |
 | `results/run1_initial_grid/`, `run2_before_qr_floor/`, `run3_before_benchmark_changes/` | Summaries of the earlier runs described in Appendix C |
 | `data/meta.json` | Assets, horizons, number of rows and the realized-variance floor of each asset |
-| `data/events.csv` | Last days of the five crisis weeks |
+| `data/events.csv` | Last days of the five crisis weeks (each week runs from six days before this day to its end) |
 | `plots/` | Figure scripts and the figures |
 | `bibliometric/` | OpenAlex search records, concept counts and scripts of the literature map |
 
@@ -65,6 +65,8 @@ Figures: `python plots/build_figures.py`, `python plots/fig_biblio.py` and `pyth
 | Table S7 | `results/margin_ci.csv` |
 | Fig. S6 | `results/murphy.csv` |
 | Figs. S1 to S3 | `bibliometric/` |
+
+In `margin.csv` and `margin_crash.csv`, `extra_ref` is the extra collateral reported in the article, relative to the mean margin of the reference; `extra` is the earlier measure, relative to the mean margin of the method itself (Appendix C).
 
 ## Method names in the result files
 
