@@ -14,7 +14,7 @@ The study calibrates value at risk (VaR) and expected shortfall (ES) online for 
 | `results/*.csv`, `results/tuned.json` | Result summaries behind the tables |
 | `results/run1_initial_grid/`, `run2_before_qr_floor/`, `run3_before_benchmark_changes/`, `run4_before_garch_fix/` | Summaries of the earlier runs described in Appendix C |
 | `data/meta.json` | Assets, horizons, number of rows and the realized-variance floor of each asset |
-| `data/events.csv` | Last days of the five crisis weeks (each week runs from six days before this day to its end) |
+| `data/events.csv` | Last days of the five crisis weeks (each week runs from six days before this day to its end; the last days are at least 30 days apart) |
 | `plots/` | Figure scripts and the figures |
 | `bibliometric/` | OpenAlex search records, concept counts and scripts of the literature map |
 
@@ -36,6 +36,7 @@ python run_all.py              # calibration, benchmarks and evaluation from the
 python margin.py               # margin comparison (about one minute; reads the origin-level files of run_all.py)
 python margin_ci.py            # bootstrap intervals and results by test year for the extra collateral (about half a minute)
 python margin_policy.py        # margins with a 25% weight on the stressed level, and the check without 10-11 October 2025
+python margin_checks.py garch  # monthly GARCH refits (about ten minutes); then: python margin_checks.py summary (about two minutes)
 ```
 
 `run_all.py` runs `risk.py tune`, `risk.py run`, `analyze.py`, `rate_study.py`, `verify_repro.py` and `check_propositions.py` in order. It takes several hours on eight CPU cores and writes about 3 GB of origin-level files (`results/risk_*.parquet`), which are not stored here. `RISK_WORKERS` sets the number of processes and `EAAI_HIST` the folder of one-minute data.
@@ -63,6 +64,9 @@ Figures: `python plots/build_figures.py`, `python plots/fig_biblio.py` and `pyth
 | Table S3 | `results/budget.csv` |
 | Tables S5, S6 | `results/margin.csv`, `results/margin_dm.csv` |
 | Table S7 | `results/margin_ci.csv` |
+| Tables S8, S9 | `results/risk_summary.csv`, `results/backtest_phases.csv` |
+| Tables S10, S11, S12 | `results/margin_checks_garch.csv`, `results/margin_checks_weeks.csv`, `results/margin_checks_frozen.csv` |
+| Simple returns (Section 7.6) | `results/margin_checks_simple.csv` |
 | Fig. S6 | `results/murphy.csv` |
 | Figs. S1 to S3 | `bibliometric/` |
 
