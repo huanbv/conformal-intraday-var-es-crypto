@@ -34,6 +34,7 @@ cd code
 python download_history.py     # one-minute klines -> data/hist_1m/
 python run_all.py              # calibration, benchmarks and evaluation from the stored base forecasts
 python margin.py               # margin comparison (about one minute; reads the origin-level files of run_all.py)
+python margin_ci.py            # bootstrap intervals and results by test year for the extra collateral (about half a minute)
 python margin_policy.py        # margins with a 25% weight on the stressed level, and the check without 10-11 October 2025
 ```
 
@@ -61,6 +62,7 @@ Figures: `python plots/build_figures.py`, `python plots/fig_biblio.py` and `pyth
 | Tables S2, S4 | `results/coherence.csv`, `results/rv_intervals.csv` |
 | Table S3 | `results/budget.csv` |
 | Tables S5, S6 | `results/margin.csv`, `results/margin_dm.csv` |
+| Table S7 | `results/margin_ci.csv` |
 | Fig. S6 | `results/murphy.csv` |
 | Figs. S1 to S3 | `bibliometric/` |
 
